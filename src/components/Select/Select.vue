@@ -23,6 +23,9 @@ import {
   type SelectAction,
 } from "./utils"
 
+// Other attributes (aria-label, aria-labelledby, data-*…) go to the trigger, which is the focusable control.
+defineOptions({ inheritAttrs: false })
+
 /**
  * Port of Apps SDK UI's `<Select>`: a custom listbox in a popover, single (`v-model` is a string) or
  * `multiple` (`v-model` is a string array). Past 15 options the list gets a search field. `change` emits
@@ -188,6 +191,7 @@ const focusTrigger = () => document.getElementById(triggerId)?.focus()
   <PopoverRoot :open="open" :modal="false" @update:open="setOpen">
     <PopoverAnchor as-child>
       <SelectControl
+        v-bind="$attrs"
         :id="triggerId"
         :class="triggerClass"
         :selected="!isPlaceholder"

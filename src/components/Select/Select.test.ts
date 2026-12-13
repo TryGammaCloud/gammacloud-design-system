@@ -48,3 +48,9 @@ describe("Select", () => {
     expect(getTypeaheadOption(options, "d")).toBeUndefined()
   })
 })
+describe("Select attributes", () => {
+  it("names the trigger with aria-label", () => {
+    const wrapper = mount(Select, { props: { options: [{ value: "a", label: "A" }], modelValue: "a", "aria-label": "Size" } as never })
+    expect(wrapper.get('[aria-haspopup="listbox"]').attributes("aria-label")).toBe("Size")
+  })
+})
