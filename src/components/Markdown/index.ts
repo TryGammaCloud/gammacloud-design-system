@@ -7,4 +7,5 @@ export {
   type MarkdownDirective,
   type MarkdownDirectiveRenderer,
   parseMarkdownPre,
+  registerMathPlugins,
 } from "./pipeline"

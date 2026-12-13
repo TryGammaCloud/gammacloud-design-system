@@ -70,7 +70,7 @@ Notes on the Vue versions:
   `trigger`, `option` and `empty` slots replace `TriggerView`, `OptionView` and `searchEmptyMessage` nodes.
 - `<DatePicker>` and `<DateRangePicker>` use [Luxon](https://moment.github.io/luxon/) `DateTime` values, as upstream.
 - `<Markdown :source>` renders with unified (remark, rehype) into Vue nodes: raw HTML is shown as text,
-  URLs go through `urlTransform`. `includeMath` needs the optional `remark-math` and `rehype-katex`.
+  URLs go through `urlTransform`. `includeMath` needs the optional `remark-math` and `rehype-katex`, given once with `registerMathPlugins({ remarkMath, rehypeKatex })`: the package never imports them itself.
 
 ## Development
 

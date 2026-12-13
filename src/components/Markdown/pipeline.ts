@@ -5,7 +5,7 @@ import remarkDirective from "remark-directive"
 import remarkGfm from "remark-gfm"
 import remarkParse from "remark-parse"
 import remarkRehype from "remark-rehype"
-import { type PluggableList, unified } from "unified"
+import { type Pluggable, type PluggableList, unified } from "unified"
 import { visit } from "unist-util-visit"
 import { type Component, h, type VNode, type VNodeChild } from "vue"
 import { createId } from "../../lib/ids"
@@ -182,20 +182,16 @@ export const parseMarkdownPre = (node: Element | undefined) => {
 
 type MathPlugins = { remarkPlugins: PluggableList; rehypePlugins: PluggableList }
 let mathPlugins: MathPlugins | null = null
-let mathLoad: Promise<MathPlugins> | null = null
 
-/** Loads remark-math and rehype-katex (optional peer dependencies) once. */
-export const loadMathPlugins = (): Promise<MathPlugins> => {
-  if (mathPlugins) return Promise.resolve(mathPlugins)
-  mathLoad ??= Promise.all([import("remark-math"), import("rehype-katex")])
-    .then(([{ default: remarkMath }, { default: rehypeKatex }]) => {
-      mathPlugins = { remarkPlugins: [[remarkMath, { singleDollarTextMath: false }]], rehypePlugins: [rehypeKatex] }
-      return mathPlugins
-    })
-    .catch((error: unknown) => {
-      mathLoad = null
-      throw error
-    })
-  return mathLoad
+/**
+ * Turns on math in `<Markdown include-math>`: pass remark-math and rehype-katex (optional peer
+ * dependencies) once, for example in the application's entry point. The package never imports them
+ * itself, so applications without math do not need them and bundlers have nothing to resolve.
+ */
+export const registerMathPlugins = (plugins: { remarkMath: Pluggable; rehypeKatex: Pluggable }): void => {
+  mathPlugins = {
+    remarkPlugins: [[plugins.remarkMath, { singleDollarTextMath: false }] as Pluggable],
+    rehypePlugins: [plugins.rehypeKatex],
+  }
 }
 export const getLoadedMathPlugins = () => mathPlugins

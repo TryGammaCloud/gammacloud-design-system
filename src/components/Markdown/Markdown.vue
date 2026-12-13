@@ -2,14 +2,13 @@
 import clsx from "clsx"
 import type { Element } from "hast"
 import type { PluggableList } from "unified"
-import { computed, defineComponent, h, onMounted, ref, type VNodeChild, watch } from "vue"
+import { computed, defineComponent, h, type VNodeChild } from "vue"
 import { CodeBlock, CodeBlockBase, CodeBlockCode } from "../CodeBlock"
 import { TextLink } from "../TextLink"
 import s from "./Markdown.module.css"
 import {
   defaultUrlTransform,
   getLoadedMathPlugins,
-  loadMathPlugins,
   type MarkdownComponents,
   type MarkdownDirectiveRenderer,
   parseMarkdown,
@@ -20,7 +19,7 @@ import {
 /**
  * Port of Apps SDK UI's `<Markdown>`: GitHub-flavored Markdown (unified, remark, rehype) rendered as Vue
  * nodes. Raw HTML is never interpreted, URLs go through `urlTransform`, code blocks use `<CodeBlock>`,
- * links `<TextLink>`. `includeMath` loads remark-math and rehype-katex when installed.
+ * links `<TextLink>`. `includeMath` renders math once remark-math and rehype-katex are given to `registerMathPlugins`.
  */
 const props = withDefaults(
   defineProps<{
@@ -76,15 +75,6 @@ const Anchor = defineComponent({
   setup: (_, { slots, attrs }) => () => h(TextLink, { ...attrs, as: "a" }, slots.default),
 })
 
-const mathReady = ref(!!getLoadedMathPlugins())
-const ensureMath = () => {
-  if (!props.includeMath || mathReady.value) return
-  loadMathPlugins()
-    .then(() => (mathReady.value = true))
-    .catch(() => {})
-}
-onMounted(ensureMath)
-watch(() => props.includeMath, ensureMath)
 
 const components = computed<MarkdownComponents>(() => {
   const base: MarkdownComponents = {
@@ -106,7 +96,7 @@ const components = computed<MarkdownComponents>(() => {
 })
 
 const Content = () => {
-  const math = props.includeMath && mathReady.value ? getLoadedMathPlugins() : null
+  const math = props.includeMath ? getLoadedMathPlugins() : null
   const tree = parseMarkdown(props.source, {
     breakNewLines: props.breakNewLines,
     remarkPlugins: [...(math?.remarkPlugins ?? []), ...(props.remarkPlugins ?? [])],
