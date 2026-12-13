@@ -47,7 +47,9 @@ async function buildCss() {
     return
   }
 
-  const passthroughCssFiles = new Set(["styles/index.css"])
+  // The Tailwind layer (@theme, @utility) is compiled by the application's Tailwind, so it ships as written:
+  // compiled here, Tailwind 4.3 would drop it and the heading-*, text-secondary, bg-surface… classes with it.
+  const passthroughCssFiles = new Set(["styles/index.css", "styles/tailwind-utilities.css"])
 
   for (const file of cssFiles) {
     const relativePath = path.relative(SRC_DIR, file)
