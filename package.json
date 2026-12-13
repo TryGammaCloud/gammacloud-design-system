@@ -1,6 +1,6 @@
 {
   "name": "@gammacloud/design-system",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "description": "GammaCloud design system: Vue 3 port of OpenAI's Apps SDK UI (tokens, Tailwind 4 foundations, components and icons).",
   "license": "MIT",
   "repository": {
