@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
 <template>
   <div :class="s.SliderWrap">
     <div :class="s.SliderLabel">
-      <label :for="id" class="flex-1"><slot name="label">{{ label }}</slot></label>
+      <label :id="`${id}-label`" :for="id" class="flex-1"><slot name="label">{{ label }}</slot></label>
       <Tooltip v-if="resetValue !== undefined" :content="resetTooltip" compact>
         <Button
           size="2xs"
@@ -242,7 +242,7 @@ onBeforeUnmount(() => {
         @pointerup="pointerDown = false"
       >
         <SliderTrack :class="s.Track"><SliderRange :class="s.Range" /></SliderTrack>
-        <SliderThumb ref="thumb" :class="s.Thumb" />
+        <SliderThumb ref="thumb" :class="s.Thumb" :aria-labelledby="`${id}-label`" />
       </SliderRoot>
       <div v-if="sortedMarks.length" ref="marksContainer" :class="s.MarksContainer">
         <div ref="measure">

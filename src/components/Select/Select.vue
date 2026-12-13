@@ -210,19 +210,20 @@ const focusTrigger = () => document.getElementById(triggerId)?.focus()
         <slot name="trigger" :option="triggerOption" :values="selectedOptions" :selected-all="selectedAll">
           {{ triggerLabel }}
         </slot>
-        <input
-          v-if="name || id"
-          :id="id"
-          :name="name"
-          :value="values[0] ?? ''"
-          tabindex="-1"
-          :required="required"
-          class="sr-only w-full h-0 left-0 bottom-0 pointer-events-none"
-          aria-hidden="true"
-          @focus="focusTrigger"
-        />
       </SelectControl>
     </PopoverAnchor>
+    <!-- Value for native forms, beside the trigger: an input inside a role="button" is a nested control. -->
+    <input
+      v-if="name || id"
+      :id="id"
+      :name="name"
+      :value="values[0] ?? ''"
+      tabindex="-1"
+      :required="required"
+      class="sr-only w-full h-0 left-0 bottom-0 pointer-events-none"
+      aria-hidden="true"
+      @focus="focusTrigger"
+    />
     <PopoverPortal force-mount>
       <TransitionGroup :class="s.Menu" as="div">
         <PopoverContent
