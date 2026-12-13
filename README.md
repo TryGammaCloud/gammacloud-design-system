@@ -12,7 +12,7 @@ Upstream source: `openai/apps-sdk-ui` at commit `0f00143` (v0.2.2).
 Each release attaches the built package to its [GitHub release](https://github.com/TryGammaCloud/gammacloud-design-system/releases):
 
 ```sh
-pnpm add https://github.com/TryGammaCloud/gammacloud-design-system/releases/download/v0.1.0/gammacloud-design-system-0.1.0.tgz
+pnpm add https://github.com/TryGammaCloud/gammacloud-design-system/releases/download/v2026.12.0/gammacloud-design-system-2026.12.0.tgz
 ```
 
 The URL names the version, so the lockfile stays reproducible; to upgrade, install the URL of the new
@@ -92,7 +92,8 @@ pnpm icons       # regenerate src/icons/index.ts
   package attached, and an npm publication when the `NPM_TOKEN` secret is set. A version already released
   is skipped.
 
-To release: `pnpm release 0.2.0` (sets the version and commits it), then push to `main`.
+Versions follow the date (CalVer `YEAR.MONTH.N`: `2026.12.0`, then `2026.12.1` in the same month, `2027.1.0` the
+next month). To release: `pnpm release` (sets the next version of the month and commits it), then push to `main`.
 
 Styles follow Apps SDK UI: one CSS module per component (`*.module.css`), processed by the PostCSS plugins
 of `postcss/` (mixins, `light-dark()`, breakpoints, `@layer components`). Change tokens in
