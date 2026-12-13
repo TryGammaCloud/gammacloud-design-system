@@ -3,6 +3,8 @@
 }
 
 .Popover {
+  /* Above the page content: Reka copies this value to the portal wrapper. */
+  z-index: var(--floating-z-index, 50);
   overflow: auto;
   width: var(--popover-width, auto);
   min-width: var(--popover-min-width, 300px);

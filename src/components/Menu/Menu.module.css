@@ -3,6 +3,8 @@
 }
 
 .MenuList {
+  /* Above the page content: Reka copies this value to the portal wrapper. */
+  z-index: var(--floating-z-index, 50);
   overflow: auto;
   width: var(--menu-width, auto);
   min-width: var(--menu-min-width, 300px);

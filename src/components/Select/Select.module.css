@@ -6,6 +6,8 @@
 }
 
 .MenuList {
+  /* Above the page content: Reka copies this value to the portal wrapper. */
+  z-index: var(--floating-z-index, 50);
   /* Default to the width of the trigger */
   width: var(--select-list-width, var(--reka-popover-trigger-width));
   min-width: var(--select-list-min-width, 300px);
