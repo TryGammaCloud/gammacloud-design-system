@@ -9,11 +9,16 @@ Upstream source: `openai/apps-sdk-ui` at commit `0f00143` (v0.2.2).
 
 ## Installation
 
+Each release attaches the built package to its [GitHub release](https://github.com/TryGammaCloud/gammacloud-design-system/releases):
+
 ```sh
-pnpm add github:TryGammaCloud/gammacloud-design-system
+pnpm add https://github.com/TryGammaCloud/gammacloud-design-system/releases/download/v0.1.0/gammacloud-design-system-0.1.0.tgz
 ```
 
-The package builds itself on install (`prepare`). In the global stylesheet of the application:
+The URL names the version, so the lockfile stays reproducible; to upgrade, install the URL of the new
+release. Once an `NPM_TOKEN` secret exists, releases are also published to npm (`pnpm add @gammacloud/design-system`).
+
+In the global stylesheet of the application:
 
 ```css
 @import "tailwindcss";
@@ -53,9 +58,19 @@ Internal links (`to`) go through the router: wrap the application in
 
 ## Components
 
-| Ported | To port |
-| --- | --- |
-| Alert, Animate, Avatar, AvatarGroup, Badge, Button, ButtonLink, Checkbox, CircularProgress, CodeBlock, CopyButton, EmptyMessage, Image, Input, LoadingDots, LoadingIndicator, Menu (items, links, checkbox and radio items), Popover, RadioGroup, SegmentedControl, ShimmerText, Switch, Textarea, TextLink, Tooltip, TransitionGroup | AnimateLayout, AnimateLayoutGroup, DatePicker, DateRangePicker, Markdown, Menu submenus, Select, SelectControl, Slider, TagInput |
+All the components of Apps SDK UI are ported: Alert, Animate, AnimateLayout, AnimateLayoutGroup, Avatar,
+AvatarGroup, Badge, Button, ButtonLink, Checkbox, CircularProgress, CodeBlock, CopyButton, DatePicker,
+DateRangePicker, EmptyMessage, Image, Input, LoadingDots, LoadingIndicator, Markdown, Menu (items, links,
+checkbox and radio items, submenus), Popover, RadioGroup, SegmentedControl, Select, SelectControl,
+ShimmerText, Slider, Switch, TagInput, Textarea, TextLink, Tooltip, TransitionGroup.
+
+Notes on the Vue versions:
+
+- `<Select>`: `v-model` is a string, or a string array with `multiple`; `change` gives the option(s);
+  `trigger`, `option` and `empty` slots replace `TriggerView`, `OptionView` and `searchEmptyMessage` nodes.
+- `<DatePicker>` and `<DateRangePicker>` use [Luxon](https://moment.github.io/luxon/) `DateTime` values, as upstream.
+- `<Markdown :source>` renders with unified (remark, rehype) into Vue nodes: raw HTML is shown as text,
+  URLs go through `urlTransform`. `includeMath` needs the optional `remark-math` and `rehype-katex`.
 
 ## Development
 
@@ -64,8 +79,18 @@ pnpm install
 pnpm build       # dist/: components (ESM), components.css, styles/, types/
 pnpm typecheck
 pnpm test        # Vitest (happy-dom) and server rendering
+pnpm check       # typecheck, tests and build, as the CI
 pnpm icons       # regenerate src/icons/index.ts
 ```
+
+## Continuous integration and releases
+
+- **CI** (`.github/workflows/ci.yml`), on every push to `main` and pull request: typecheck, tests, build,
+  and the packed `.tgz` as a workflow artifact.
+- **Release** (`.github/workflows/release.yml`), on a `v*` tag: the same checks, then a GitHub release with
+  the package attached, and an npm publication when the `NPM_TOKEN` secret is set.
+
+To release: `pnpm release 0.2.0` (sets the version, commits, tags), then `git push --follow-tags`.
 
 Styles follow Apps SDK UI: one CSS module per component (`*.module.css`), processed by the PostCSS plugins
 of `postcss/` (mixins, `light-dark()`, breakpoints, `@layer components`). Change tokens in

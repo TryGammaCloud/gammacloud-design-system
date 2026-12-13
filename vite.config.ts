@@ -2,6 +2,10 @@
 import vue from "@vitejs/plugin-vue"
 import { fileURLToPath } from "node:url"
 import { defineConfig } from "vite"
+import pkg from "./package.json" with { type: "json" }
+
+// Dependencies stay imports: the application installs and bundles them once.
+const externals = ["vue", ...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)]
 
 const src = (path: string) => fileURLToPath(new URL(`./src/${path}`, import.meta.url))
 
@@ -24,7 +28,7 @@ export default defineConfig({
       formats: ["es"],
     },
     rolldownOptions: {
-      external: (id) => ["vue", "reka-ui", "clsx", "refractor"].some((name) => id === name || id.startsWith(`${name}/`)),
+      external: (id) => externals.some((name) => id === name || id.startsWith(`${name}/`)),
       output: {
         preserveModules: true,
         preserveModulesRoot: "src",

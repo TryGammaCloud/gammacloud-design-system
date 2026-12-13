@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import clsx from "clsx"
-import { TransitionGroup as VueTransitionGroup, h, useSlots, type VNode } from "vue"
+import { Comment, Fragment, TransitionGroup as VueTransitionGroup, h, useSlots, type VNode } from "vue"
 import { prefersReducedMotion } from "../../lib/helpers"
 import s from "./TransitionGroup.module.css"
 
@@ -13,13 +13,15 @@ const props = withDefaults(
   defineProps<{
     as?: string
     class?: string
+    /** Style applied to each child wrapper. */
+    itemStyle?: Record<string, string>
     transitionId?: string
     enterDuration?: number
     exitDuration?: number
     /** Skip the enter transition of the children present on the first render. */
     preventInitialTransition?: boolean
   }>(),
-  { as: "span", class: undefined, transitionId: undefined, enterDuration: 0, exitDuration: 0, preventInitialTransition: false },
+  { as: "span", class: undefined, itemStyle: undefined, transitionId: undefined, enterDuration: 0, exitDuration: 0, preventInitialTransition: false },
 )
 const emit = defineEmits<{
   (event: "enter" | "enterActive" | "enterComplete" | "exit" | "exitActive" | "exitComplete", element: Element): void
@@ -74,7 +76,12 @@ const hooks = {
 }
 
 const render = () => {
-  const children = (slots.default?.() ?? []).filter((node: VNode) => typeof node.type !== "symbol" || node.children)
+  // Fragments (v-for) are flattened so that each keyed item transitions on its own; v-if comments are dropped.
+  const flatten = (nodes: VNode[]): VNode[] =>
+    nodes.flatMap((node) =>
+      node.type === Fragment && Array.isArray(node.children) ? flatten(node.children as VNode[]) : node.type === Comment ? [] : [node],
+    )
+  const children = flatten(slots.default?.() ?? [])
   return h(
     VueTransitionGroup,
     { css: false, appear: !props.preventInitialTransition, ...hooks },
@@ -82,7 +89,7 @@ const render = () => {
       children.map((child, index) =>
         h(
           props.as,
-          { "key": child.key ?? index, "class": clsx(props.class, s.TransitionGroupChild), "data-transition-id": props.transitionId },
+          { "key": child.key ?? index, "class": clsx(props.class, s.TransitionGroupChild), "style": props.itemStyle, "data-transition-id": props.transitionId },
           [child],
         ),
       ),

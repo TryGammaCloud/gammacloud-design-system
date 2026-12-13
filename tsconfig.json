@@ -15,5 +15,5 @@
     "jsx": "preserve",
     "noEmit": true
   },
-  "include": ["src/**/*", "playground/**/*", "vite.config.ts"]
+  "include": ["src/**/*", "vite.config.ts"]
 }

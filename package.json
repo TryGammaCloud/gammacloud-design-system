@@ -3,8 +3,12 @@
   "version": "0.1.0",
   "description": "GammaCloud design system: Vue 3 port of OpenAI's Apps SDK UI (tokens, Tailwind 4 foundations, components and icons).",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TryGammaCloud/gammacloud-design-system.git"
+  },
+  "homepage": "https://github.com/TryGammaCloud/gammacloud-design-system#readme",
   "type": "module",
-  "private": true,
   "sideEffects": [
     "**/*.css"
   ],
@@ -27,29 +31,55 @@
       "default": "./dist/lib/theme.js"
     }
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "packageManager": "pnpm@10.33.1",
   "engines": {
     "node": ">=24.0.0"
   },
   "scripts": {
-    "dev": "vite --config playground/vite.config.ts",
-    "build": "rm -rf dist && vite build && node scripts/build-css.mjs && vue-tsc -p tsconfig.build.json",
+    "build": "pnpm clean && vite build && node scripts/build-css.mjs && vue-tsc -p tsconfig.build.json",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "icons": "node scripts/build-icons.mjs",
-    "prepare": "pnpm build"
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "check": "pnpm typecheck && pnpm test && pnpm build",
+    "release": "node scripts/release.mjs"
   },
   "peerDependencies": {
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
     "tailwindcss": "^4.0.10",
     "vue": "^3.5.0"
   },
+  "peerDependenciesMeta": {
+    "remark-math": {
+      "optional": true
+    },
+    "rehype-katex": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "clsx": "^2.1.1",
+    "luxon": "^3.7.2",
+    "property-information": "^7.2.0",
     "refractor": "^5.0.0",
-    "reka-ui": "^2.6.0"
+    "reka-ui": "^2.6.0",
+    "remark-breaks": "^4.0.0",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "@types/hast": "^3.0.5",
+    "@types/luxon": "^3.7.6",
+    "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.6.0",
@@ -61,6 +91,8 @@
     "postcss-nested": "^9.0.1",
     "postcss-selector-parser": "^7.2.1",
     "postcss-value-parser": "^4.2.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",

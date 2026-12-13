@@ -7,3 +7,11 @@ export const useMenuContext = () => {
   if (!context) throw new Error("Menu parts must be used inside <Menu>")
   return context
 }
+
+export const submenuKey: InjectionKey<{ open: Ref<boolean>; setOpen: (next: boolean) => void }> = Symbol("submenu")
+
+export const useSubmenuContext = () => {
+  const context = inject(submenuKey, null)
+  if (!context) throw new Error("Submenu parts must be used inside <MenuSub>")
+  return context
+}

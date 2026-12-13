@@ -1,3 +1,5 @@
 export { default as Animate } from "./Animate.vue"
-export type { InitialTransitionDefinition, TransitionDefinition } from "./shared"
+export { default as AnimateLayout } from "./AnimateLayout.vue"
+export { default as AnimateLayoutGroup } from "./AnimateLayoutGroup.vue"
+export type { InitialTransitionDefinition, LayoutTransitionDefinition, TransitionDefinition } from "./shared"
 export { default as TransitionGroup } from "./TransitionGroup.vue"

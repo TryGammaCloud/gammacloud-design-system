@@ -50,9 +50,10 @@ describe("components", () => {
   })
 
   it("binds v-model on inputs", async () => {
-    const wrapper = mount(Input, { props: { "modelValue": "a", "onUpdate:modelValue": (value: string) => wrapper.setProps({ modelValue: value }) } })
+    let value: string | number | undefined = "a"
+    const wrapper = mount(Input, { props: { "modelValue": value, "onUpdate:modelValue": (next?: string | number) => (value = next) } })
     await wrapper.get("input").setValue("hello")
-    expect(wrapper.props("modelValue")).toBe("hello")
+    expect(value).toBe("hello")
   })
 
   it("highlights code", () => {
