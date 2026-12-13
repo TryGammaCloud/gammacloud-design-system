@@ -87,10 +87,12 @@ pnpm icons       # regenerate src/icons/index.ts
 
 - **CI** (`.github/workflows/ci.yml`), on every push to `main` and pull request: typecheck, tests, build,
   and the packed `.tgz` as a workflow artifact.
-- **Release** (`.github/workflows/release.yml`), on a `v*` tag: the same checks, then a GitHub release with
-  the package attached, and an npm publication when the `NPM_TOKEN` secret is set.
+- **Release** (`.github/workflows/release.yml`), when the version of `package.json` changes on `main` (or
+  by hand from the Actions tab): the same checks, then the tag `v<version>`, a GitHub release with the
+  package attached, and an npm publication when the `NPM_TOKEN` secret is set. A version already released
+  is skipped.
 
-To release: `pnpm release 0.2.0` (sets the version, commits, tags), then `git push --follow-tags`.
+To release: `pnpm release 0.2.0` (sets the version and commits it), then push to `main`.
 
 Styles follow Apps SDK UI: one CSS module per component (`*.module.css`), processed by the PostCSS plugins
 of `postcss/` (mixins, `light-dark()`, breakpoints, `@layer components`). Change tokens in
