@@ -1,0 +1,71 @@
+{
+  "name": "@gammacloud/design-system",
+  "version": "0.1.0",
+  "description": "GammaCloud design system: Vue 3 port of OpenAI's Apps SDK UI (tokens, Tailwind 4 foundations, components and icons).",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist/**"
+  ],
+  "exports": {
+    "./css": "./dist/styles/index.css",
+    "./components.css": "./dist/components.css",
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons": {
+      "types": "./dist/types/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
+    "./theme": {
+      "types": "./dist/types/lib/theme.d.ts",
+      "default": "./dist/lib/theme.js"
+    }
+  },
+  "packageManager": "pnpm@10.33.1",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --config playground/vite.config.ts",
+    "build": "rm -rf dist && vite build && node scripts/build-css.mjs && vue-tsc -p tsconfig.build.json",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "icons": "node scripts/build-icons.mjs",
+    "prepare": "pnpm build"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.10",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "refractor": "^5.0.0",
+    "reka-ui": "^2.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "autoprefixer": "^10.7.1",
+    "happy-dom": "^21.0.4",
+    "postcss": "^8.5.35",
+    "postcss-functions": "^4.0.2",
+    "postcss-mixins": "^12.1.2",
+    "postcss-nested": "^9.0.1",
+    "postcss-selector-parser": "^7.2.1",
+    "postcss-value-parser": "^4.2.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.1"
+  }
+}

@@ -1,0 +1,5 @@
+export { default as CodeBlock } from "./CodeBlock.vue"
+export { default as CodeBlockBase } from "./CodeBlockBase.vue"
+export { default as CodeBlockCode } from "./CodeBlockCode.vue"
+export { default as CodeBlockCopyButton } from "./CodeBlockCopyButton.vue"
+export { highlight } from "./highlight"
